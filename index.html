@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ████████████████ LOGIN PAGE ████████████████ -->
+<div class="page active" id="page-login">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="badge">📚 LMS v1.0</div>
+      <h1>Library Management System</h1>
+      <p>Sign in to continue</p>
+      <div class="login-tabs">
+        <button class="login-tab active" onclick="setLoginType('admin')">Admin</button>
+        <button class="login-tab" onclick="setLoginType('user')">User</button>
+      </div>
+      <div class="alert alert-error" id="login-error">Invalid username or password.</div>
+      <div class="form-group">
+        <label>User ID</label>
+        <input type="text" id="login-id" placeholder="Enter user ID" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pwd" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="doLogin()">Login →</button>
+      <p style="font-size:.75rem;color:var(--text-muted);margin-top:16px;text-align:center">
+        Admin: <b>adm/adm</b> &nbsp;|&nbsp; User: <b>user/user</b>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████ ADMIN HOME ████████████████ -->
+<div class="page" id="page-admin-home">
+  <div class="topbar">
+    <span class="logo">📚 LMS</span>
+    <span class="breadcrumbs"><span>Admin Home</span></span>
+    <button class="nav-btn danger" onclick="doLogout()">Log Out</button>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">Navigation</div>
+      <div class="sidebar-item active" onclick="gotoPage('page-admin-home')">🏠 Home</div>
+      <div class="sidebar-section">Admin Modules</div>
+      <div class="sidebar-item" onclick="gotoPage('page-maintenance')">⚙️ Maintenance</div>
+      <div class="sidebar-item" onclick="gotoPage('page-reports')">📊 Reports</div>
+      <div class="sidebar-item" onclick="gotoPage('page-transactions')">🔄 Transactions</div>
+    </div>
+    <div class="main">
+      <div class="page-header">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome back, Administrator</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num" id="stat-books">24</div><div class="label">Total Books</div></div>
+        <div class="stat-card"><div class="num" id="stat-movies">8</div><div class="label">Total Movies</div></div>
+        <div class="stat-card"><div class="num" id="stat-members">12</div><div class="label">Members</div></div>
+        <div class="stat-card"><div class="num" id="stat-issued">5</div><div class="label">Active Issues</div></div>
+      </div>
+      <div class="card">
+        <h2>Product Category Codes</h2>
+        <div class="product-table-wrap">
+          <table>
+            <thead><tr><th>Code From</th><th>Code To</th><th>Category</th></tr></thead>
+            <tbody>
+              <tr><td>SC(B/M)000001</td><td>SC(B/M)000004</td><td>Science</td></tr>
+              <tr><td>EC(B/M)000001</td><td>EC(B/M)000004</td><td>Economics</td></tr>
+              <tr><td>FC(B/M)000001</td><td>FC(B/M)000004</td><td>Fiction</td></tr>
+              <tr><td>CH(B/M)000001</td><td>CH(B/M)000004</td><td>Children</td></tr>
+              <tr><td>PD(B/M)000001</td><td>PD(B/M)000004</td><td>Personal Development</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████ USER HOME ████████████████ -->
+<div class="page" id="page-user-home">
+  <div class="topbar">
+    <span class="logo">📚 LMS</span>
+    <span class="breadcrumbs"><span>Home</span></span>
+    <button class="nav-btn danger" onclick="doLogout()">Log Out</button>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">Navigation</div>
+      <div class="sidebar-item active" onclick="gotoPage('page-user-home')">🏠 Home</div>
+      <div class="sidebar-section">Modules</div>
+      <div class="sidebar-item" onclick="gotoPage('page-reports')">📊 Reports</div>
+      <div class="sidebar-item" onclick="gotoPage('page-transactions')">🔄 Transactions</div>
+    </div>
+    <div class="main">
+      <div class="page-header">
+        <h1>User Dashboard</h1>
+        <p>Welcome back!</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num">24</div><div class="label">Total Books</div></div>
+        <div class="stat-card"><div class="num">8</div><div class="label">Total Movies</div></div>
+        <div class="stat-card"><div class="num">12</div><div class="label">Members</div></div>
+        <div class="stat-card"><div class="num">5</div><div class="label">Active Issues</div></div>
+      </div>
+      <div class="card">
+        <h2>Product Category Codes</h2>
+        <div class="product-table-wrap">
+          <table>
+            <thead><tr><th>Code From</th><th>Code To</th><th>Category</th></tr></thead>
+            <tbody>
+              <tr><td>SC(B/M)000001</td><td>SC(B/M)000004</td><td>Science</td></tr>
+              <tr><td>EC(B/M)000001</td><td>EC(B/M)000004</td><td>Economics</td></tr>
+              <tr><td>FC(B/M)000001</td><td>FC(B/M)000004</td><td>Fiction</td></tr>
+              <tr><td>CH(B/M)000001</td><td>CH(B/M)000004</td><td>Children</td></tr>
+              <tr><td>PD(B/M)000001</td><td>PD(B/M)000004</td><td>Personal Development</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████ TRANSACTIONS ████████████████ -->
+<div class="page" id="page-transactions">
+  <div class="topbar">
+    <span class="logo">📚 LMS</span>
+    <div class="breadcrumbs">
+      <span onclick="goHome()">Home</span><span class="sep">›</span><span>Transactions</span>
+    </div>
+    <button class="nav-btn" onclick="goHome()">Home</button>
+    <button class="nav-btn danger" onclick="doLogout()">Log Out</button>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">Transactions</div>
+      <div class="sidebar-item" onclick="switchTransTab('availability')">📖 Book Available?</div>
+      <div class="sidebar-item" onclick="switchTransTab('issue')">📤 Issue Book</div>
+      <div class="sidebar-item" onclick="switchTransTab('return')">📥 Return Book</div>
+      <div class="sidebar-item" onclick="switchTransTab('fine')">💰 Pay Fine</div>
+    </div>
+    <div class="main">
+      <div class="page-header"><h1>Transactions</h1></div>
+      <div class="trans-menu">
+        <div class="trans-tab active" id="ttab-availability" onclick="switchTransTab('availability')">Book Availability</div>
+        <div class="trans-tab" id="ttab-issue" onclick="switchTransTab('issue')">Issue Book</div>
+        <div class="trans-tab" id="ttab-return" onclick="switchTransTab('return')">Return Book</div>
+        <div class="trans-tab" id="ttab-fine" onclick="switchTransTab('fine')">Pay Fine</div>
+      </div>
+
+      <!-- AVAILABILITY -->
+      <div class="trans-panel active" id="tpanel-availability">
+        <div class="card">
+          <h2>Book Availability Search</h2>
+          <div class="alert alert-error" id="avail-error">Please select at least one field before searching.</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Book Name</label>
+              <select id="avail-book">
+                <option value="">-- Select Book --</option>
+                <option>The Great Gatsby</option>
+                <option>To Kill a Mockingbird</option>
+                <option>1984</option>
+                <option>A Brief History of Time</option>
+                <option>Thinking, Fast and Slow</option>
+                <option>The Alchemist</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Author Name</label>
+              <select id="avail-author">
+                <option value="">-- Select Author --</option>
+                <option>F. Scott Fitzgerald</option>
+                <option>Harper Lee</option>
+                <option>George Orwell</option>
+                <option>Stephen Hawking</option>
+                <option>Daniel Kahneman</option>
+                <option>Paulo Coelho</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="searchAvailability()">Search</button>
+        </div>
+        <div class="card" id="avail-results" style="display:none">
+          <h2>Search Results</h2>
+          <table>
+            <thead><tr><th>Book Name</th><th>Author</th><th>Serial No.</th><th>Available</th><th>Select</th></tr></thead>
+            <tbody id="avail-tbody"></tbody>
+          </table>
+          <div class="btn-row" style="margin-top:16px">
+            <button class="btn btn-primary" onclick="proceedIssue()">Issue Selected Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ISSUE BOOK -->
+      <div class="trans-panel" id="tpanel-issue">
+        <div class="card">
+          <h2>Book Issue</h2>
+          <div class="alert alert-error" id="issue-error"></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Book Name *</label>
+              <select id="issue-book" onchange="autoFillIssueAuthor()">
+                <option value="">-- Select Book --</option>
+                <option>The Great Gatsby</option>
+                <option>To Kill a Mockingbird</option>
+                <option>1984</option>
+                <option>A Brief History of Time</option>
+                <option>Thinking, Fast and Slow</option>
+                <option>The Alchemist</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Author Name (auto-filled)</label>
+              <input type="text" id="issue-author" readonly placeholder="Auto-populated" />
+            </div>
+            <div class="form-group">
+              <label>Issue Date *</label>
+              <input type="date" id="issue-date" />
+            </div>
+            <div class="form-group">
+              <label>Return Date (max 15 days, auto-filled)</label>
+              <input type="date" id="issue-return" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Remarks (Optional)</label>
+            <textarea id="issue-remarks" placeholder="Any notes..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="submitIssue()">Confirm Issue</button>
+            <button class="btn btn-ghost" onclick="cancelTrans()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RETURN BOOK -->
+      <div class="trans-panel" id="tpanel-return">
+        <div class="card">
+          <h2>Return Book</h2>
+          <div class="alert alert-error" id="return-error"></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Book Name *</label>
+              <select id="return-book" onchange="autoFillReturn()">
+                <option value="">-- Select Book --</option>
+                <option>The Great Gatsby</option>
+                <option>1984</option>
+                <option>The Alchemist</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Author Name (auto-filled)</label>
+              <textarea id="return-author" readonly rows="1" placeholder="Auto-populated"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Serial No. *</label>
+              <select id="return-serial">
+                <option value="">-- Select Serial No. --</option>
+                <option>SC(B)000001</option>
+                <option>FC(B)000002</option>
+                <option>PD(B)000003</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Issue Date (auto-filled)</label>
+              <input type="text" id="return-issue-date" readonly placeholder="Auto-populated" />
+            </div>
+            <div class="form-group">
+              <label>Return Date</label>
+              <input type="date" id="return-date" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Remarks (Optional)</label>
+            <textarea id="return-remarks" placeholder="Any notes..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="submitReturn()">Confirm Return → Pay Fine</button>
+            <button class="btn btn-ghost" onclick="cancelTrans()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAY FINE -->
+      <div class="trans-panel" id="tpanel-fine">
+        <div class="card">
+          <h2>Pay Fine</h2>
+          <div class="alert alert-error" id="fine-error"></div>
+          <div class="alert alert-info" id="fine-info"></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Book Name</label>
+              <input type="text" id="fine-book" readonly />
+            </div>
+            <div class="form-group">
+              <label>Author Name</label>
+              <input type="text" id="fine-author" readonly />
+            </div>
+            <div class="form-group">
+              <label>Serial No.</label>
+              <input type="text" id="fine-serial" readonly />
+            </div>
+            <div class="form-group">
+              <label>Issue Date</label>
+              <input type="date" id="fine-issue-date" readonly />
+            </div>
+            <div class="form-group">
+              <label>Return Date (Scheduled)</label>
+              <input type="date" id="fine-return-date" readonly />
+            </div>
+            <div class="form-group">
+              <label>Actual Return Date</label>
+              <input type="date" id="fine-actual-date" onchange="calcFine()" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:8px">
+            <label>Fine Calculated (₹)</label>
+            <div class="fine-highlight" id="fine-amount">₹0.00</div>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="fine-paid" /> Fine Paid
+            </label>
+          </div>
+          <div class="form-group">
+            <label>Remarks (Optional)</label>
+            <textarea id="fine-remarks" placeholder="Any notes..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="submitFine()">Confirm Return</button>
+            <button class="btn btn-ghost" onclick="cancelTrans()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████ REPORTS ████████████████ -->
+<div class="page" id="page-reports">
+  <div class="topbar">
+    <span class="logo">📚 LMS</span>
+    <div class="breadcrumbs">
+      <span onclick="goHome()">Home</span><span class="sep">›</span><span>Reports</span>
+    </div>
+    <button class="nav-btn" onclick="goHome()">Home</button>
+    <button class="nav-btn danger" onclick="doLogout()">Log Out</button>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">Reports</div>
+      <div class="sidebar-item" id="rep-s-books" onclick="switchReport('books')">📚 Master List – Books</div>
+      <div class="sidebar-item" id="rep-s-movies" onclick="switchReport('movies')">🎬 Master List – Movies</div>
+      <div class="sidebar-item" id="rep-s-memberships" onclick="switchReport('memberships')">👥 Memberships</div>
+      <div class="sidebar-item" id="rep-s-issues" onclick="switchReport('issues')">📤 Active Issues</div>
+      <div class="sidebar-item" id="rep-s-overdue" onclick="switchReport('overdue')">⏰ Overdue Returns</div>
+      <div class="sidebar-item" id="rep-s-requests" onclick="switchReport('requests')">📋 Issue Requests</div>
+    </div>
+    <div class="main">
+      <!-- BOOKS -->
+      <div id="rep-books" class="rep-panel">
+        <div class="page-header"><h1>Master List of Books</h1></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Serial No.</th><th>Name</th><th>Author</th><th>Category</th><th>Status</th><th>Cost (₹)</th><th>Procured</th></tr></thead>
+            <tbody>
+              <tr><td>SC(B)000001</td><td>A Brief History of Time</td><td>Stephen Hawking</td><td>Science</td><td><span class="badge-status badge-available">Available</span></td><td>450</td><td>2022-03-10</td></tr>
+              <tr><td>FC(B)000001</td><td>The Great Gatsby</td><td>F. Scott Fitzgerald</td><td>Fiction</td><td><span class="badge-status badge-issued">Issued</span></td><td>280</td><td>2021-07-15</td></tr>
+              <tr><td>FC(B)000002</td><td>1984</td><td>George Orwell</td><td>Fiction</td><td><span class="badge-status badge-issued">Issued</span></td><td>320</td><td>2021-07-15</td></tr>
+              <tr><td>FC(B)000003</td><td>To Kill a Mockingbird</td><td>Harper Lee</td><td>Fiction</td><td><span class="badge-status badge-available">Available</span></td><td>350</td><td>2022-01-20</td></tr>
+              <tr><td>PD(B)000001</td><td>Thinking, Fast and Slow</td><td>Daniel Kahneman</td><td>Personal Dev.</td><td><span class="badge-status badge-available">Available</span></td><td>520</td><td>2023-05-01</td></tr>
+              <tr><td>PD(B)000002</td><td>The Alchemist</td><td>Paulo Coelho</td><td>Personal Dev.</td><td><span class="badge-status badge-issued">Issued</span></td><td>240</td><td>2020-11-03</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MOVIES -->
+      <div id="rep-movies" class="rep-panel" style="display:none">
+        <div class="page-header"><h1>Master List of Movies</h1></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Serial No.</th><th>Name</th><th>Director</th><th>Category</th><th>Status</th><th>Cost (₹)</th><th>Procured</th></tr></thead>
+            <tbody>
+              <tr><td>SC(M)000001</td><td>Interstellar</td><td>Christopher Nolan</td><td>Science</td><td><span class="badge-status badge-available">Available</span></td><td>600</td><td>2023-01-10</td></tr>
+              <tr><td>FC(M)000001</td><td>Inception</td><td>Christopher Nolan</td><td>Fiction</td><td><span class="badge-status badge-issued">Issued</span></td><td>550</td><td>2022-06-05</td></tr>
+              <tr><td>CH(M)000001</td><td>Finding Nemo</td><td>Andrew Stanton</td><td>Children</td><td><span class="badge-status badge-available">Available</span></td><td>400</td><td>2021-12-20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MEMBERSHIPS -->
+      <div id="rep-memberships" class="rep-panel" style="display:none">
+        <div class="page-header"><h1>List of Active Memberships</h1></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Membership ID</th><th>Member Name</th><th>Contact</th><th>Aadhar No.</th><th>Start</th><th>End</th><th>Status</th><th>Fine Pending</th></tr></thead>
+            <tbody id="membership-tbody">
+              <tr><td>MEM001</td><td>Ravi Sharma</td><td>9876543210</td><td>1234-5678-9012</td><td>2024-01-01</td><td>2025-01-01</td><td><span class="badge-status badge-active">Active</span></td><td>₹0</td></tr>
+              <tr><td>MEM002</td><td>Priya Patel</td><td>9123456789</td><td>9876-5432-1098</td><td>2023-06-15</td><td>2024-12-15</td><td><span class="badge-status badge-active">Active</span></td><td>₹50</td></tr>
+              <tr><td>MEM003</td><td>Arjun Mehta</td><td>9988776655</td><td>1122-3344-5566</td><td>2024-03-01</td><td>2026-03-01</td><td><span class="badge-status badge-active">Active</span></td><td>₹0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ACTIVE ISSUES -->
+      <div id="rep-issues" class="rep-panel" style="display:none">
+        <div class="page-header"><h1>Active Issues</h1></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Serial No.</th><th>Book / Movie</th><th>Membership ID</th><th>Issue Date</th><th>Return Date</th></tr></thead>
+            <tbody>
+              <tr><td>FC(B)000001</td><td>The Great Gatsby</td><td>MEM001</td><td>2025-04-01</td><td>2025-04-16</td></tr>
+              <tr><td>FC(B)000002</td><td>1984</td><td>MEM002</td><td>2025-03-25</td><td>2025-04-09</td></tr>
+              <tr><td>PD(B)000002</td><td>The Alchemist</td><td>MEM003</td><td>2025-04-10</td><td>2025-04-25</td></tr>
+              <tr><td>FC(M)000001</td><td>Inception</td><td>MEM001</td><td>2025-04-15</td><td>2025-04-30</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- OVERDUE -->
+      <div id="rep-overdue" class="rep-panel" style="display:none">
+        <div class="page-header"><h1>Overdue Returns</h1></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Serial No.</th><th>Book Name</th><th>Membership ID</th><th>Issue Date</th><th>Due Date</th><th>Fine (₹)</th></tr></thead>
+            <tbody>
+              <tr><td>FC(B)000002</td><td>1984</td><td>MEM002</td><td>2025-03-25</td><td>2025-04-09</td><td style="color:var(--danger)">₹190</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ISSUE REQUESTS -->
+      <div id="rep-requests" class="rep-panel" style="display:none">
+        <div class="page-header"><h1>Issue Requests</h1></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Membership ID</th><th>Book / Movie</th><th>Requested Date</th><th>Fulfilled Date</th></tr></thead>
+            <tbody>
+              <tr><td>MEM001</td><td>The Great Gatsby</td><td>2025-04-01</td><td>2025-04-01</td></tr>
+              <tr><td>MEM002</td><td>1984</td><td>2025-03-24</td><td>2025-03-25</td></tr>
+              <tr><td>MEM004</td><td>Thinking, Fast and Slow</td><td>2025-04-20</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████ MAINTENANCE (ADMIN ONLY) ████████████████ -->
+<div class="page" id="page-maintenance">
+  <div class="topbar">
+    <span class="logo">📚 LMS</span>
+    <div class="breadcrumbs">
+      <span onclick="goHome()">Home</span><span class="sep">›</span><span>Maintenance</span>
+    </div>
+    <button class="nav-btn" onclick="goHome()">Home</button>
+    <button class="nav-btn danger" onclick="doLogout()">Log Out</button>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">Housekeeping</div>
+      <div class="sidebar-item" onclick="switchMaint('add-member')">➕ Add Membership</div>
+      <div class="sidebar-item" onclick="switchMaint('upd-member')">✏️ Update Membership</div>
+      <div class="sidebar-item" onclick="switchMaint('add-book')">➕ Add Book/Movie</div>
+      <div class="sidebar-item" onclick="switchMaint('upd-book')">✏️ Update Book/Movie</div>
+      <div class="sidebar-item" onclick="switchMaint('user-mgmt')">👤 User Management</div>
+    </div>
+    <div class="main">
+
+      <!-- ADD MEMBERSHIP -->
+      <div class="maint-panel active" id="mpanel-add-member">
+        <div class="page-header"><h1>Add Membership</h1></div>
+        <div class="card">
+          <div class="alert alert-error" id="am-error"></div>
+          <div class="alert alert-success" id="am-success" style="display:none"></div>
+          <div class="form-grid">
+            <div class="form-group"><label>First Name *</label><input type="text" id="am-fname" placeholder="First name" /></div>
+            <div class="form-group"><label>Last Name *</label><input type="text" id="am-lname" placeholder="Last name" /></div>
+            <div class="form-group"><label>Contact Number *</label><input type="text" id="am-contact" placeholder="Phone number" /></div>
+            <div class="form-group"><label>Contact Address *</label><input type="text" id="am-address" placeholder="Full address" /></div>
+            <div class="form-group"><label>Aadhar Card No. *</label><input type="text" id="am-aadhar" placeholder="XXXX-XXXX-XXXX" /></div>
+            <div class="form-group"><label>Start Date *</label><input type="date" id="am-start" /></div>
+            <div class="form-group"><label>End Date *</label><input type="date" id="am-end" /></div>
+          </div>
+          <div class="form-group">
+            <label>Membership Duration *</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="am-duration" value="6m" checked /> 6 Months</label>
+              <label class="radio-label"><input type="radio" name="am-duration" value="1y" /> 1 Year</label>
+              <label class="radio-label"><input type="radio" name="am-duration" value="2y" /> 2 Years</label>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="submitAddMember()">Add Membership</button>
+            <button class="btn btn-ghost" onclick="resetForm('am-fname','am-lname','am-contact','am-address','am-aadhar')">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPDATE MEMBERSHIP -->
+      <div class="maint-panel" id="mpanel-upd-member">
+        <div class="page-header"><h1>Update Membership</h1></div>
+        <div class="card">
+          <div class="alert alert-error" id="um-error"></div>
+          <div class="alert alert-success" id="um-success" style="display:none"></div>
+          <div class="form-grid">
+            <div class="form-group"><label>Membership Number *</label><input type="text" id="um-id" placeholder="e.g. MEM001" onchange="lookupMember()" /></div>
+            <div class="form-group"><label>Start Date</label><input type="date" id="um-start" /></div>
+            <div class="form-group"><label>End Date</label><input type="date" id="um-end" /></div>
+          </div>
+          <div class="form-group">
+            <label>Membership Extension</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="um-ext" value="6m" checked /> 6 Months</label>
+              <label class="radio-label"><input type="radio" name="um-ext" value="1y" /> 1 Year</label>
+              <label class="radio-label"><input type="radio" name="um-ext" value="2y" /> 2 Years</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="radio-label"><input type="radio" name="um-ext" value="cancel" /> Cancel Membership</label>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="submitUpdMember()">Update Membership</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD BOOK -->
+      <div class="maint-panel" id="mpanel-add-book">
+        <div class="page-header"><h1>Add Book / Movie</h1></div>
+        <div class="card">
+          <div class="alert alert-error" id="ab-error"></div>
+          <div class="alert alert-success" id="ab-success" style="display:none"></div>
+          <div class="form-group">
+            <label>Type *</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="ab-type" value="book" checked /> Book</label>
+              <label class="radio-label"><input type="radio" name="ab-type" value="movie" /> Movie</label>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label>Book/Movie Name *</label><input type="text" id="ab-name" placeholder="Full title" /></div>
+            <div class="form-group"><label>Author / Director *</label><input type="text" id="ab-author" placeholder="Name" /></div>
+            <div class="form-group"><label>Category *</label>
+              <select id="ab-cat">
+                <option value="">-- Select --</option>
+                <option>Science</option><option>Economics</option>
+                <option>Fiction</option><option>Children</option>
+                <option>Personal Development</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Cost (₹) *</label><input type="number" id="ab-cost" placeholder="0" /></div>
+            <div class="form-group"><label>Date of Procurement *</label><input type="date" id="ab-date" /></div>
+            <div class="form-group"><label>Quantity / Copies *</label><input type="number" id="ab-qty" value="1" min="1" /></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="submitAddBook()">Add Book/Movie</button>
+            <button class="btn btn-ghost" onclick="resetAddBook()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPDATE BOOK -->
+      <div class="maint-panel" id="mpanel-upd-book">
+        <div class="page-header"><h1>Update Book / Movie</h1></div>
+        <div class="card">
+          <div class="alert alert-error" id="ub-error"></div>
+          <div class="alert alert-success" id="ub-success" style="display:none"></div>
+          <div class="form-group">
+            <label>Type *</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="ub-type" value="book" checked /> Book</label>
+              <label class="radio-label"><input type="radio" name="ub-type" value="movie" /> Movie</label>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label>Book/Movie Name *</label>
+              <select id="ub-name">
+                <option value="">-- Select --</option>
+                <option>The Great Gatsby</option><option>1984</option><option>To Kill a Mockingbird</option>
+                <option>A Brief History of Time</option><option>Thinking, Fast and Slow</option><option>The Alchemist</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Serial No. *</label><input type="text" id="ub-serial" placeholder="e.g. FC(B)000001" /></div>
+            <div class="form-group"><label>Status *</label>
+              <select id="ub-status"><option value="">-- Select --</option><option>Available</option><option>Issued</option><option>Damaged</option><option>Lost</option></select>
+            </div>
+            <div class="form-group"><label>Date *</label><input type="date" id="ub-date" /></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="submitUpdBook()">Update Book/Movie</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- USER MANAGEMENT -->
+      <div class="maint-panel" id="mpanel-user-mgmt">
+        <div class="page-header"><h1>User Management</h1></div>
+        <div class="card">
+          <div class="alert alert-error" id="um2-error"></div>
+          <div class="alert alert-success" id="um2-success" style="display:none"></div>
+          <div class="form-group">
+            <label>User Type *</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="u-type" value="new" checked /> New User</label>
+              <label class="radio-label"><input type="radio" name="u-type" value="existing" /> Existing User</label>
+            </div>
+          </div>
+          <div class="form-group"><label>Name *</label><input type="text" id="u-name" placeholder="Full name" /></div>
+          <div class="form-group">
+            <label class="checkbox-label"><input type="checkbox" id="u-active" checked /> Active (uncheck = inactive)</label>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label"><input type="checkbox" id="u-admin" /> Admin (uncheck = not admin)</label>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="submitUserMgmt()">Save User</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████ CONFIRMATION ████████████████ -->
+<div class="page" id="page-confirm">
+  <div class="topbar">
+    <span class="logo">📚 LMS</span>
+    <button class="nav-btn" onclick="goHome()">Home</button>
+    <button class="nav-btn danger" onclick="doLogout()">Log Out</button>
+  </div>
+  <div class="success-wrap">
+    <div class="success-icon">✅</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2rem">Transaction Completed Successfully</h1>
+    <p style="color:var(--text-muted);max-width:400px" id="confirm-msg">Your request has been processed.</p>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn-primary" onclick="goHome()">Go to Home</button>
+      <button class="btn btn-ghost" onclick="gotoPage('page-transactions')">More Transactions</button>
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████ CANCELLED ████████████████ -->
+<div class="page" id="page-cancel">
+  <div class="topbar">
+    <span class="logo">📚 LMS</span>
+    <button class="nav-btn" onclick="goHome()">Home</button>
+    <button class="nav-btn danger" onclick="doLogout()">Log Out</button>
+  </div>
+  <div class="success-wrap">
+    <div class="success-icon">❌</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2rem">Transaction Cancelled</h1>
+    <p style="color:var(--text-muted)">The transaction was cancelled.</p>
+    <button class="btn btn-primary" onclick="goHome()">Go to Home</button>
+  </div>
+</div>
+
+<!-- ████████████████ LOGOUT ████████████████ -->
+<div class="page" id="page-logout">
+  <div class="topbar">
+    <span class="logo">📚 LMS</span>
+    <button class="nav-btn" onclick="gotoPage('page-login')">Back to Login</button>
+  </div>
+  <div class="success-wrap">
+    <div class="success-icon">👋</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2rem">You have successfully logged out.</h1>
+    <button class="btn btn-primary" onclick="gotoPage('page-login')">Login Again</button>
+  </div>
+</div>
+
+<!-- ████████████████ CONFIRM MODAL ████████████████ -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal">
+    <h3 id="modal-title">Confirm Action</h3>
+    <p id="modal-body">Are you sure you want to proceed?</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="modal-ok">Confirm</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
